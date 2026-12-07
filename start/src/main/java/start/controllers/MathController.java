@@ -3,46 +3,54 @@ package start.controllers;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import start.exception.UnsupportedMathOperationException;
 
 import java.util.Locale;
 
 @RestController
-@RequestMapping("/math") // 1. RequestMapping aplicado a todos os métodos da classe
+@RequestMapping("/math") // 1
 public class MathController {
+    static { Locale.setDefault(Locale.US);}
 
-    static {
-        Locale.setDefault(Locale.US);
-    }
-    //http://localhost:8080/math/sum/3/5...
-
-    @RequestMapping("/sum/{numberOne}/{numberTwo}")
-    // 2. RequestMapping
-    // a) indicando um subcaminho dentro de '/math/' --> /sum/
-    // b) esse subdomínio recebe as variáveis 'numberOne' e 'numberTwo' via url
+    @RequestMapping("/sum/{numberOne}/{numberTwo}") // 2
     public Double sum(
-    // @PathVariable = indica onde as variáveis recebidas devem ser aplicadas no método 'sum'
             @PathVariable("numberOne") String numberOne,
             @PathVariable("numberTwo") String numberTwo )
-            throws IllegalArgumentException {
+            {
+        if(!isNumeric(numberOne) || !isNumeric(numberTwo))
+            throw new UnsupportedMathOperationException("Please, set a numeric value");
 
-        if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
-            throw new IllegalArgumentException();
-        }
         //return Double.parseDouble(numberOne) + Double.parseDouble(numberTwo);
         return convertToDouble(numberOne) + convertToDouble(numberTwo);
     }
 
     private Double convertToDouble(String strNumber) throws IllegalArgumentException{
-        if(strNumber == null || strNumber.isEmpty()) throw new IllegalArgumentException();
-        return Double.parseDouble(strNumber);
+        if(strNumber == null || strNumber.isEmpty())
+            throw new UnsupportedMathOperationException("Please, set a numeric value");
 
+        return Double.parseDouble(strNumber.replace(",", "."));
     }
 
     private boolean isNumeric(String strNumber){
         if(strNumber == null || strNumber.isEmpty()) return false;
-        // sem o Locale.setDefault:
-        //String number = strNumber.replace(",", ".");
-        return strNumber.matches("[-+]?[0-9]*\\.?[0-9]+");
+        String number = strNumber.replace(",", ".");
+        return number.matches("[-+]?[0-9]*\\.?[0-9]+");
     }
 
 }
+
+/*
+@RequestMapping
+1. RequestMapping aplicado a todos os métodos da classe:
+//http://localhost:8080/math/
+
+2.
+//http://localhost:8080/math/sum/3/5...
+a) Indicando um subcaminho dentro de '/math/' --> /sum/
+b) esse subdomínio recebe as variáveis 'numberOne' e 'numberTwo' via Path params
+
+@PathVariable
+Recupera dados da URL. Permite que o Controller lide com entradas de variáveis,
+indicando onde as variáveis recebidas devem ser aplicadas no método 'sum'
+
+*/
