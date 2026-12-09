@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(HttpStatus.BAD_REQUEST)
 public class UnsupportedMathOperationException extends RuntimeException {
+//    constructor:
     public UnsupportedMathOperationException(String message) {
         super(message);
     }

@@ -2,18 +2,16 @@ package start.exception.handler;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
 import start.exception.ExceptionResponse;
 import start.exception.UnsupportedMathOperationException;
-
 import java.util.Date;
 
-@ControllerAdvice
-@RestController
+@RestControllerAdvice
 public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(Exception.class)
@@ -27,7 +25,8 @@ public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler 
     }
 
     @ExceptionHandler(UnsupportedMathOperationException.class)
-    public final ResponseEntity<ExceptionResponse> handleBadRequestExceptions(Exception e, WebRequest request){
+    public final ResponseEntity<ExceptionResponse> handleBadRequestExceptions(
+            UnsupportedMathOperationException e, WebRequest request){
         ExceptionResponse response = new ExceptionResponse(
                 new Date(),
                 e.getMessage(),
