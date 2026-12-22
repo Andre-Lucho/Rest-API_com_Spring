@@ -10,33 +10,25 @@ import java.util.Locale;
 @RestController
 @RequestMapping("/math") // 1
 public class MathController {
-    static { Locale.setDefault(Locale.US);}
 
-    @RequestMapping("/sum/{numberOne}/{numberTwo}") // 2
+    @RequestMapping("/sum/{a}/{b}") // 2
     public Double sum(
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo )
-            {
-        if(!isNumeric(numberOne) || !isNumeric(numberTwo))
-            throw new UnsupportedMathOperationException("Please, set a numeric value");
+            @PathVariable("a") String a,
+            @PathVariable("b") String b) throws Exception{
 
-        //return Double.parseDouble(numberOne) + Double.parseDouble(numberTwo);
-        return convertToDouble(numberOne) + convertToDouble(numberTwo);
+        return convertToDouble(a) + convertToDouble(b);
     }
 
     private Double convertToDouble(String strNumber) {
-        if(strNumber == null || strNumber.isEmpty())
+        if (strNumber == null || strNumber.isBlank())
             throw new UnsupportedMathOperationException("Please, set a numeric value");
 
-        return Double.parseDouble(strNumber.replace(",", "."));
-    }
-
-    private boolean isNumeric(String strNumber){
-        if(strNumber == null || strNumber.isEmpty()) return false;
         String number = strNumber.replace(",", ".");
-        return number.matches("[-+]?[0-9]*\\.?[0-9]+");
-    }
+        if (!number.matches("[-+]?[0-9]*\\.?[0-9]+"))
+            throw new UnsupportedMathOperationException("Please, set a numeric value");
 
+        return Double.parseDouble(number);
+    }
 }
 
 /*
@@ -47,7 +39,7 @@ public class MathController {
 2.
 //http://localhost:8080/math/sum/3/5...
 a) Indicando um subcaminho dentro de '/math/' --> /sum/
-b) esse subdomínio recebe as variáveis 'numberOne' e 'numberTwo' via Path params
+b) esse subdomínio recebe as variáveis 'a' e 'b' via Path params
 
 @PathVariable
 Recupera dados da URL. Permite que o Controller lide com entradas de variáveis,
