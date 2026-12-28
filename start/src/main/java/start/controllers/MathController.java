@@ -1,22 +1,67 @@
 package start.controllers;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import start.exception.UnsupportedMathOperationException;
 
-import java.util.Locale;
-
 @RestController
 @RequestMapping("/math") // 1
 public class MathController {
 
-    @RequestMapping("/sum/{a}/{b}") // 2
+    @GetMapping("/sum/{a}/{b}") // 2
     public Double sum(
             @PathVariable("a") String a,
-            @PathVariable("b") String b) throws Exception{
+            @PathVariable("b") String b){
 
         return convertToDouble(a) + convertToDouble(b);
+    }
+
+    @GetMapping("/substraction/{a}/{b}")
+    public Double substraction(
+            @PathVariable("a") String a,
+            @PathVariable("b") String b){
+        return convertToDouble(a) - convertToDouble(b);
+    }
+
+    @GetMapping("/multiplication/{a}/{b}")
+    public Double multiplication(
+            @PathVariable("a") String a,
+            @PathVariable("b") String b){
+        return convertToDouble(a) * convertToDouble(b);
+    }
+
+    @GetMapping("/division/{a}/{b}")
+    public Double division(
+            @PathVariable("a") String a,
+            @PathVariable("b") String b){
+
+        double number = convertToDouble(b);
+        if(number == 0) {
+            throw new UnsupportedMathOperationException("a number can't by divided by 0");
+        } else {
+            return convertToDouble(a) / convertToDouble(b);
+        }
+    }
+
+    @GetMapping("/mean/{a}/{b}")
+    public Double mean(
+            @PathVariable("a") String a,
+            @PathVariable("b") String b){
+        return (convertToDouble(a) + convertToDouble(b)) / 2;
+    }
+
+    @GetMapping("/squareroot/{a}")
+    public Double squareroot(
+            @PathVariable("a") String a){
+
+        double number = convertToDouble(a);
+        if (number < 0 ){
+            throw new UnsupportedMathOperationException("There is no square root for real numbers");
+        }else {
+            return Math.sqrt(convertToDouble(a));
+        }
     }
 
     private Double convertToDouble(String strNumber) {
