@@ -12,8 +12,10 @@ import start.exception.UnsupportedMathOperationException;
 import java.util.Date;
 
 @RestControllerAdvice
+//Handler das exce,ões
 public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler {
 
+    // Tratamento de Exceções genéricas
     @ExceptionHandler(Exception.class)
     public final ResponseEntity<ExceptionResponse> handleAllExceptions(Exception e, WebRequest request){
         ExceptionResponse response = new ExceptionResponse(
@@ -23,7 +25,7 @@ public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler 
         );
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
-
+    // Tratamento customizado da Exceção UnsupportedMathOperationException
     @ExceptionHandler(UnsupportedMathOperationException.class)
     public final ResponseEntity<ExceptionResponse> handleBadRequestExceptions(
             UnsupportedMathOperationException e, WebRequest request){
