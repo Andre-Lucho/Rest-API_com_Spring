@@ -13,6 +13,7 @@ import static start.converters.NumberConverter.convertToDouble;
 @RequestMapping("/math") // 1
 public class MathController {
 
+    // sem injeção de dependência
     SimpleMath math = new SimpleMath();
 
     @GetMapping("/sum/{a}/{b}") // 2
