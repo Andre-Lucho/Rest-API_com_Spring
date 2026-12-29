@@ -1,4 +1,4 @@
-package start;
+package start.services;
 
 import org.springframework.stereotype.Service;
 import start.model.Person;
@@ -7,12 +7,13 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Logger;
 
 @Service
-public class PersonServices {
+public class PersonServicesImpl implements PersonService {
 
     private final AtomicLong counter = new AtomicLong();
-    private Logger logger = Logger.getLogger(PersonServices.class.getName());
+    private final Logger logger = Logger.getLogger(PersonServicesImpl.class.getName());
 
-    public Person findByID(String id){
+    @Override
+    public Person findById(String id){
         logger.info("Find one Person");
 
         // Mock de Person em um BD
