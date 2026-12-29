@@ -79,15 +79,13 @@ public class Person /*implements Serializable */ {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Person person)) return false;
-        return getId() == person.getId() && getPhone() == person.getPhone() && Objects.equals(getFirstName(), person.getFirstName()) && Objects.equals(getLastName(),
-                person.getLastName()) && Objects.equals(getAddress(), person.getAddress()) && Objects.equals(getGender(), person.getGender());
+        return getId() == person.getId() && getPhone() == person.getPhone() && Objects.equals(getFirstName(), person.getFirstName()) && Objects.equals(getLastName(), person.getLastName()) && Objects.equals(getEmail(), person.getEmail()) && Objects.equals(getAddress(), person.getAddress()) && Objects.equals(getGender(), person.getGender());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getFirstName(), getLastName(), getPhone(), getAddress(), getGender());
+        return Objects.hash(getId(), getFirstName(), getLastName(), getEmail(), getPhone(), getAddress(), getGender());
     }
-
 }
 
 // Serializable --> ver .md
